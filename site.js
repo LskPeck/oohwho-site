@@ -3,7 +3,7 @@
  * scrolls, become orbits, two worlds that join into one, a horizon, and last the nine dots of the mark.
  */
 document.documentElement.classList.add('js');
-const says = document.querySelectorAll('.say');
+const says = document.querySelectorAll('.say,.points li');
 if (says.length) {
   const seen = new IntersectionObserver((all) => { for (const e of all) if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } }, { threshold: 0.25 });
   says.forEach((s) => seen.observe(s));
@@ -155,9 +155,15 @@ if (sky) {
     const show = fa * clamp(1 - tint * 2) * (A === 'stars' ? t : Z === 'stars' ? 1 - t : 1);
     if (show > 0.02) { g.globalAlpha = show; g.strokeStyle = '#ff4a1c'; g.lineWidth = 2; g.beginPath(); g.arc(fx, fy, 7, 0, TAU); g.stroke(); g.globalAlpha = 1; }
   }
+  /** Which scene is in the middle of the screen. A scene taller than the screen holds its sky until its end is in view. */
   function where() {
-    const mid = scrollY + innerHeight / 2;
-    for (let i = 0; i < scenes.length; i++) { const s = scenes[i], c = s.offsetTop + s.offsetHeight / 2, n = scenes[i + 1]; if (!n) return i; const d = n.offsetTop + n.offsetHeight / 2; if (mid < d) return i + Math.max(0, (mid - c) / (d - c)); }
+    const mid = scrollY + innerHeight / 2, half = (s) => Math.min(s.offsetHeight, innerHeight) / 2;
+    for (let i = 0; i < scenes.length; i++) {
+      const s = scenes[i], n = scenes[i + 1], c = s.offsetTop + s.offsetHeight - half(s);
+      if (!n) return i;
+      const d = n.offsetTop + half(n);
+      if (mid < d) return i + Math.max(0, (mid - c) / (d - c));
+    }
     return 0;
   }
   function size() { W = sky.clientWidth; H = sky.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); sky.width = W * dpr; sky.height = H * dpr; paint(); if (still.matches) { p = where(); draw(); } }
