@@ -166,14 +166,20 @@ if (sky) {
     }
     return 0;
   }
-  function size() { W = sky.clientWidth; H = sky.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); sky.width = W * dpr; sky.height = H * dpr; paint(); if (still.matches) { p = where(); draw(); } }
+  const sharp = () => Math.min(2, devicePixelRatio || 1);
+  /** Phones can settle their address bar without saying the page has changed size, which would leave the sky stretched. So it is checked, not waited for. */
+  const fits = () => sky.clientWidth === W && sky.clientHeight === H && sharp() === dpr;
+  function size() { W = sky.clientWidth; H = sky.clientHeight; dpr = sharp(); sky.width = W * dpr; sky.height = H * dpr; paint(); if (still.matches) { p = where(); draw(); } }
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    if (!fits()) size();
     spin += dt * 0.075; p += (where() - p) * (1 - Math.exp(-dt * 7));
     draw();
     if (!still.matches) requestAnimationFrame(frame);
   }
   spin = 0.4; p = where(); size();
-  addEventListener('resize', size);
+  const check = () => { if (!fits()) size(); };
+  for (const e of ['resize', 'pageshow', 'load']) addEventListener(e, check);
+  if (window.ResizeObserver) new ResizeObserver(check).observe(sky);
   if (still.matches) addEventListener('scroll', () => { p = where(); draw(); }, { passive: true }); else requestAnimationFrame(frame);
 }

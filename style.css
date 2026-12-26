@@ -28,7 +28,7 @@ footer a[href^=mailto]{text-transform:none;letter-spacing:.02em}
 
 /* home page: one scene to a screen */
 .home .top{position:absolute;inset:0 0 auto;z-index:3}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:0;pointer-events:none}
 .scene{position:relative;z-index:1;min-height:max(100vh,600px);min-height:max(100svh,600px);display:flex;align-items:center;padding:120px var(--edge) 96px;overflow:hidden}
 .say{max-width:560px;position:relative;z-index:2}
 .say h1,.say h2{font-size:clamp(40px,5vw,76px);line-height:1;text-transform:uppercase;letter-spacing:.005em}
