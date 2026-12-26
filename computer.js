@@ -1,4 +1,4 @@
-/* Fetches Oohwho.exe in packed parts, joins them, checks the result and saves it. Starts by itself on Windows. */
+/* Fetches Oohwho's installer in packed parts, joins them, checks the result and saves it. Starts by itself on Windows. */
 const get = document.querySelector('#get'), state = document.querySelector('#state'), bar = document.querySelector('#bar');
 const windows = /Windows NT/.test(navigator.userAgent);
 let ready = null;
@@ -6,9 +6,9 @@ let ready = null;
 function save() {
   const a = document.createElement('a');
   a.href = ready;
-  a.download = 'Oohwho.exe';
+  a.download = 'Oohwho Setup.exe';
   a.click();
-  state.textContent = 'Oohwho.exe is in your downloads. Open it to carry on.';
+  state.textContent = 'Oohwho Setup.exe is in your downloads. Open it to carry on.';
   get.textContent = 'Save it again';
 }
 async function download() {
